@@ -952,6 +952,24 @@ ul {
   margin-bottom: 8px;
 }
 
+.day-title-block .weather-tag {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  background: #eef3f8;
+  border-radius: 999px;
+  padding: 3px 12px;
+  display: inline-block;
+  margin-bottom: 8px;
+  margin-left: 6px;
+}
+
+.day-chip .chip-weather {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+  margin-top: 1px;
+}
+
 .day-hero {
   margin: 14px 0 0;
 }

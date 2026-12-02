@@ -1,5 +1,6 @@
 // 「我的行程」手冊資料，整理自使用者提供的 Google Sheet（行程仍在規劃中，部分欄位待確認）
 // 狀態 st: ok=已確認／已購, warn=待確認／待預訂／待填, info=規劃中
+// weather: 2026/12/2 查詢 tenki.jp（日本氣象協會）各地 2 週天氣預報，9 天以上的預報信賴度較低，出發前請再次確認
 
 const TRIP_INFO = {
   title: "大阪・京都・奈良 6 日",
@@ -14,6 +15,7 @@ const DOTONBORI_ADDR = "道頓堀 日本〒542-0071 Osaka, Chuo Ward, Dōtonbori
 const TRIP_DAYS = [
   {
     date: "12/6", w: "日", region: "大阪", title: "大阪抵達",
+    weather: { icon: "🌧️", sky: "多雲轉雨", high: 22, low: 11, pop: 90, mm: 17 },
     img: "images/spots/dotonbori.jpg",
     imgAlt: "道頓堀夜景",
     imgCredit: "圖片：Kang-min Liu（CC BY 2.0）／<a href=\"https://commons.wikimedia.org/wiki/File:%E5%8A%9B%E3%82%92%E5%90%88%E3%82%8F%E3%81%9B%E3%82%88%E3%81%86%E6%97%A5%E6%9C%AC_2014_%E5%A4%A7%E9%98%AA_(12206068196).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
@@ -34,6 +36,7 @@ const TRIP_DAYS = [
   },
   {
     date: "12/7", w: "一", region: "箕面・大阪", title: "箕面瀑布・梅田中之島",
+    weather: { icon: "🌧️", sky: "多雲轉雨", high: 21, low: 16, pop: 90, mm: 15 },
     mapOrigin: HOTEL_ADDR,
     img: "images/spots/osaka-castle.jpg",
     imgAlt: "大阪城天守閣",
@@ -60,6 +63,7 @@ const TRIP_DAYS = [
   },
   {
     date: "12/8", w: "二", region: "大阪", title: "日本環球影城",
+    weather: { icon: "🌦️", sky: "雨轉晴", high: 21, low: 17, pop: 80, mm: 11 },
     mapOrigin: HOTEL_ADDR,
     rows: [
       { tm: "06:10–06:35", t: "日本橋早餐", d: "前一晚先在飯店附近超商／超市買好早餐（飯糰、麵包、飲料等），隔天直接帶著走邊走邊吃", tr: "步行", note: "這個時段多數早餐店還沒開（松屋なんば駅店開門時間可能晚於06:10），改成前一晚買好最保險", st: "ok", geo: HOTEL_ADDR },
@@ -175,6 +179,7 @@ const TRIP_DAYS = [
   },
   {
     date: "12/9", w: "三", region: "奈良", title: "奈良公園・東大寺",
+    weather: { icon: "🌧️", sky: "多雲轉雨", high: 15, low: 11, pop: 70, mm: 2 },
     mapOrigin: HOTEL_ADDR,
     img: "images/spots/todaiji.jpg",
     imgAlt: "東大寺大佛殿",
@@ -204,6 +209,7 @@ const TRIP_DAYS = [
   },
   {
     date: "12/10", w: "四", region: "京都", title: "東山・祇園",
+    weather: { icon: "🌦️", sky: "多雲偶雨", high: 16, low: 11, pop: 70, mm: 1 },
     img: "https://upload.wikimedia.org/wikipedia/commons/e/e1/At_Kyoto_2024_485.jpg",
     imgAlt: "清水寺",
     imgCredit: "圖片：Mike Peel（CC BY-SA 4.0）／<a href=\"https://commons.wikimedia.org/wiki/File:At_Kyoto_2024_485.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
@@ -233,6 +239,7 @@ const TRIP_DAYS = [
   },
   {
     date: "12/11", w: "五", region: "大阪", title: "市場早餐・返程",
+    weather: { icon: "⛅", sky: "晴時多雲", high: 15, low: null, pop: 40, mm: 0 },
     mapOrigin: HOTEL_ADDR,
     rows: [
       { tm: "08:00–09:15", t: "木津市場", d: "早餐、逛市場", tr: "步行／地鐵", note: "從飯店走約 15–20 分；市場營業時間需確認", st: "warn", geo: "木津卸売市場, 日本", photo: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Osaka_Kizu_Wholesale_Market_%2840473538664%29.jpg", photoAlt: "木津市場", photoCredit: "圖片：m-louis（CC BY-SA 2.0）／<a href=\"https://commons.wikimedia.org/wiki/File:Osaka_Kizu_Wholesale_Market_(40473538664).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>" },
