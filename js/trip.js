@@ -114,13 +114,6 @@ function renderDay() {
 
   document.querySelector("#day-title-block").innerHTML = `
     <span class="region-tag">${day.region}</span>
-    ${
-      day.weather
-        ? `<span class="weather-tag">${day.weather.icon} ${day.weather.sky}・${day.weather.high}°${
-            day.weather.low != null ? `/${day.weather.low}°` : ""
-          }・☔${day.weather.pop}%${day.weather.mm ? `（${day.weather.mm}mm）` : ""}</span>`
-        : ""
-    }
     <h2>${day.date}（${day.w}）${day.title}</h2>
     ${
       day.img
