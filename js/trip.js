@@ -22,7 +22,14 @@ function renderHeader() {
   document.querySelector("#trip-sub").textContent = `${TRIP_INFO.range}・${TRIP_INFO.pax}`;
 }
 
-let currentDay = 0;
+function getTodayDayIndex() {
+  const now = new Date();
+  const today = `${now.getMonth() + 1}/${now.getDate()}`;
+  const i = TRIP_DAYS.findIndex((d) => d.date === today);
+  return i === -1 ? 0 : i;
+}
+
+let currentDay = getTodayDayIndex();
 let dayMapInstance = null;
 let dayMapLayer = null;
 
