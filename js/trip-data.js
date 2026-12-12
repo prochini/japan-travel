@@ -284,13 +284,13 @@ const TRIP_DAYS = [
     weather: { icon: "⛅", sky: "晴時多雲", high: 15, low: null, pop: 40, mm: 0 },
     mapOrigin: HOTEL_ADDR,
     rows: [
-      { tm: "08:00–09:15", t: "木津市場", d: "早餐、逛市場", tr: "步行／地鐵", note: "從飯店走約 15–20 分；市場營業時間需確認", st: "warn", geo: "木津卸売市場, 日本", photo: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Osaka_Kizu_Wholesale_Market_%2840473538664%29.jpg", photoAlt: "木津市場", photoCredit: "圖片：m-louis（CC BY-SA 2.0）／<a href=\"https://commons.wikimedia.org/wiki/File:Osaka_Kizu_Wholesale_Market_(40473538664).jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>" },
+      { tm: "08:00–09:15", t: "驚安殿堂 唐吉訶德 難波千日前店", d: "最後採買伴手禮、零食、藥妝", tr: "步行", note: "從飯店走約 10–15 分", st: "ok", geo: "ドン・キホーテ なんば千日前店, 日本" },
       { tm: "09:45–10:00", t: "飯店退房", d: "回飯店拿行李，Apartment Hotel 11 Kuromon 2（住一 黑門2号店）退房", tr: "步行", note: "", st: "info", geo: HOTEL_ADDR },
       { tm: "10:00–11:20", t: "前往關西機場・報到", d: "走去南海難波，目標搭上 10:15–10:35 左右的空港急行，約 11:00–11:20 抵達關西機場站，再走到第一航廈", tr: "南海電鐵（空港急行）", note: "建議 11:15 左右到 T1 報到，尤其有託運行李時；上述是抓時間的目標，實際班次仍要看當天時刻表", st: "info", geo: "関西国際空港, 日本" },
       { tm: "14:10", t: "搭乘 AK171 返回高雄", d: "關西機場（KIX）第一航廈 14:10 起飛，預計 16:30 抵達小港國際機場（KHH）國際航廈", tr: "", note: "亞洲航空 AK171，訂位代號 PDINPM；飛行時間約 3 小時 20 分", st: "ok", geo: "関西国際空港, 日本" },
     ],
     mapStops: [
-      { name: "木津市場", lat: 34.6571, lng: 135.5004, q: "木津卸売市場, 日本" },
+      { name: "唐吉訶德 難波千日前店", lat: 34.6646517, lng: 135.5030246, q: "ドン・キホーテ なんば千日前店, 日本" },
       { name: "關西機場", lat: 34.4347, lng: 135.2441, q: "関西国際空港, 日本" },
     ],
   },
