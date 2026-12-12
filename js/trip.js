@@ -17,6 +17,37 @@ function geoLinkHTML(geo, label) {
   return `<a class="geo-link" href="${directionsURL(geo)}" target="_blank" rel="noopener" title="在 Google Maps 查看如何前往${label ? "「" + label + "」" : "這裡"}" aria-label="在 Google Maps 查看如何前往${label ? "「" + label + "」" : "這裡"}">📍</a>`;
 }
 
+function isVideoSrc(src) {
+  return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src);
+}
+
+function mediaGroupHTML(row) {
+  const items = row.photos && row.photos.length
+    ? row.photos
+    : row.photo
+      ? [{ src: row.photo, alt: row.photoAlt, credit: row.photoCredit }]
+      : [];
+  if (!items.length) return "";
+  return `
+    <div class="tl-photos">
+      ${items
+        .slice(0, 3)
+        .map(
+          (m) => `
+        <figure class="tl-photo">
+          ${
+            isVideoSrc(m.src)
+              ? `<video src="${m.src}" controls preload="metadata" playsinline></video>`
+              : `<img src="${m.src}" alt="${m.alt || row.t}" loading="lazy" />`
+          }
+          ${m.credit ? `<figcaption>${m.credit}</figcaption>` : ""}
+        </figure>`
+        )
+        .join("")}
+    </div>
+  `;
+}
+
 function renderHeader() {
   document.querySelector("#trip-title").textContent = TRIP_INFO.title;
   document.querySelector("#trip-sub").textContent = `${TRIP_INFO.range}・${TRIP_INFO.pax}`;
@@ -133,14 +164,7 @@ function renderDay() {
     item.innerHTML = `
       <div class="tl-time">${row.tm}</div>
       <div class="tl-title">${row.t}${geoLinkHTML(row.geo, row.t)}</div>
-      ${
-        row.photo
-          ? `<figure class="tl-photo">
-               <img src="${row.photo}" alt="${row.photoAlt || row.t}" loading="lazy" />
-               ${row.photoCredit ? `<figcaption>${row.photoCredit}</figcaption>` : ""}
-             </figure>`
-          : ""
-      }
+      ${mediaGroupHTML(row)}
       <div class="tl-desc">${row.d}</div>
       <div class="tl-meta">
         <span class="tl-mode">${row.tr}</span>

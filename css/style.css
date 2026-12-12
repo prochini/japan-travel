@@ -992,22 +992,32 @@ ul {
   color: inherit;
 }
 
-.tl-photo {
+.tl-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 6px 0;
 }
 
-.tl-photo img {
+.tl-photo {
+  margin: 0;
+  flex: 0 1 110px;
+}
+
+.tl-photo img,
+.tl-photo video {
   width: 100%;
-  max-height: 220px;
-  object-fit: cover;
+  height: 100px;
+  object-fit: contain;
+  background: var(--color-border);
   border-radius: var(--radius);
   display: block;
 }
 
 .tl-photo figcaption {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--color-text-light);
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .tl-photo figcaption a {
